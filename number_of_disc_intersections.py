@@ -10,8 +10,7 @@ def solution(A):
     opened = 0
 
     for start in starts:
-        # discs that end before this one starts can't touch it
-        # (touching counts, so an end equal to start is kept)
+        # discs that end before this one starts can't touch it (touching counts, so an end equal to start is kept)
         while ended < N and ends[ended] < start:
             ended += 1
 
