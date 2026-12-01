@@ -2,8 +2,7 @@ def blocks_needed(A, limit):
     blocks = 1
     current = 0
 
-    # keep adding to the current block until the next number would go
-    # over the limit, then start a new block with that number
+    # keep adding to the current block until the next number would go over the limit, then start a new block with that number
     for number in A:
         if current + number > limit:
             blocks += 1
@@ -15,13 +14,11 @@ def blocks_needed(A, limit):
 
 
 def solution(K, M, A):
-    # the answer can't be less than the biggest number (it has to fit in
-    # some block) or more than the total (one block can hold everything)
+    # the answer can't be less than the biggest number (it has to fit in some block) or more than the total (one block can hold everything)
     low = max(A)
     high = sum(A)
 
-    # binary search for the smallest limit that needs at most K blocks;
-    # using fewer than K is fine because blocks are allowed to be empty
+    # binary search for the smallest limit that needs at most K blocks; using fewer than K is fine because blocks are allowed to be empty
     while low < high:
         mid = (low + high) // 2
         if blocks_needed(A, mid) <= K:
