@@ -3,8 +3,7 @@ def all_nailed(A, B, C, used, size):
     for i in range(used):
         nails[C[i]] = 1
 
-    # prefix[p] is how many nails are at spots 1 to p, so the nails on
-    # any plank can be counted in one step
+    # prefix[p] is how many nails are at spots 1 to p, so the nails on any plank can be counted in one step
     prefix = [0] * (size + 1)
     for p in range(1, size + 1):
         prefix[p] = prefix[p - 1] + nails[p]
@@ -24,8 +23,7 @@ def solution(A, B, C):
     if not all_nailed(A, B, C, len(C), size):
         return -1
 
-    # adding nails never un-nails a plank, so binary search
-    # for the smallest number of nails that works
+    # adding nails never un-nails a plank, so binary search for the smallest number of nails that works
     low = 1
     high = len(C)
 
