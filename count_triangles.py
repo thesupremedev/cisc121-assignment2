@@ -1,7 +1,6 @@
 def solution(A):
     N = len(A)
-    # after sorting, A[x] <= A[y] <= A[z], so only A[x] + A[y] > A[z]
-    # needs checking; the other two triangle conditions are always true
+    # after sorting, A[x] <= A[y] <= A[z], so only A[x] + A[y] > A[z] needs checking; the other two triangle conditions are always true
     A.sort()
 
     count = 0
